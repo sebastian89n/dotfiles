@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ctrl-b f: pick a folder from ~/.tmux/folders (same list as Ctrl-b g) and cd into it in
+# Ctrl-a f: pick a folder from ~/.tmux/folders (same list as Ctrl-a g) and cd into it in
 # the current pane. No new window or session. Only runs when the pane is at a shell, so it
 # never types into nvim, ssh or another program.
 #
@@ -12,7 +12,7 @@ running=$(tmux display-message -p -t "$pane" '#{pane_current_command}')
 case "$running" in
     bash|zsh|fish|sh|dash|ksh) ;;
     *)
-        tmux display-message "Ctrl-b f: this pane is running $running, not a shell. Nothing changed."
+        tmux display-message "Ctrl-a f: this pane is running $running, not a shell. Nothing changed."
         exit 0
         ;;
 esac

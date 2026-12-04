@@ -1,7 +1,7 @@
 # dotfiles
 
 My tmux and Neovim setup:
-- tmux uses the default `Ctrl-b` prefix, fzf pickers for folders, sessions and SSH hosts, and the Dracula status bar.
+- tmux uses `Ctrl-a` as the prefix (instead of the default `Ctrl-b`), fzf pickers for folders, sessions and SSH hosts, and the Dracula status bar.
 - Neovim is [NvChad](https://nvchad.com) v2.5.
 - `Alt` + `j` `k` `l` `i` moves left, down, right and up across tmux panes and Neovim splits alike.
 
@@ -17,10 +17,10 @@ Scripts in `.tmux/` that keys use:
 
 | Script | Key | Does |
 |---|---|---|
-| `folder_cd.sh` | `Ctrl-b f` | Folder picker: `cd` into the folder in the current pane |
-| `es.sh` | `Ctrl-b g` | Same folder list: opens the folder as its own session |
-| `ts.sh` | `Ctrl-b s` | Session picker |
-| `newfile.sh` | `Ctrl-b r` | SSH host picker: one session per host |
+| `folder_cd.sh` | `Ctrl-a f` | Folder picker: `cd` into the folder in the current pane |
+| `es.sh` | `Ctrl-a g` | Same folder list: opens the folder as its own session |
+| `ts.sh` | `Ctrl-a s` | Session picker |
+| `newfile.sh` | `Ctrl-a r` | SSH host picker: one session per host |
 | `list_folders.sh` | — | Reads `folders` for `f` and `g` |
 | `folders` | — | Your folder list (see [Customize](#customize)) |
 
@@ -111,7 +111,7 @@ git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 ~/.tmux/plugins/tpm/bin/install_plugins
 ```
 
-This installs tmux-sensible, Dracula and vim-tmux-navigator. Start `tmux` afterwards. If tmux was already running, press `Ctrl-b R` to reload.
+This installs tmux-sensible, Dracula and vim-tmux-navigator. Start `tmux` afterwards. If tmux was already running, press `Ctrl-a R` to reload.
 
 ### 4. Neovim plugins
 
@@ -121,7 +121,7 @@ This installs tmux-sensible, Dracula and vim-tmux-navigator. Start `tmux` afterw
 
 ## Customize
 
-- **Folders for `Ctrl-b f` and `g`:** edit `.tmux/folders`, one folder per line.
+- **Folders for `Ctrl-a f` and `g`:** edit `.tmux/folders`, one folder per line.
   - A line ending in `/*` (like `~/dev/repos/*`) adds every folder inside it.
   - Any other line adds just that folder.
   - Changes apply the next time you open a picker.
@@ -133,16 +133,16 @@ This installs tmux-sensible, Dracula and vim-tmux-navigator. Start `tmux` afterw
 
 ### tmux
 
-The prefix is `Ctrl-b`. `Ctrl-b f` means: press `Ctrl-b`, let go, then press `f`. Keys without `Ctrl-b` are pressed on their own.
+The prefix is `Ctrl-a` (tmux's default is `Ctrl-b`). `Ctrl-a f` means: press `Ctrl-a`, let go, then press `f`. Keys without `Ctrl-a` are pressed on their own.
 
 #### Pickers
 
 | Keys | Does |
 |---|---|
-| `Ctrl-b s` | Switch to an open session |
-| `Ctrl-b f` | Pick a folder from `.tmux/folders` and `cd` into it in the current pane. No new window or session. Only works when the pane is at a shell prompt, so it never types into nvim or ssh |
-| `Ctrl-b g` | Same list, but open the folder as its own session. Dots in the name become underscores (`.tmux` → `_tmux`) |
-| `Ctrl-b r` | Pick an SSH host and log in. Each host gets its own session |
+| `Ctrl-a s` | Switch to an open session |
+| `Ctrl-a f` | Pick a folder from `.tmux/folders` and `cd` into it in the current pane. No new window or session. Only works when the pane is at a shell prompt, so it never types into nvim or ssh |
+| `Ctrl-a g` | Same list, but open the folder as its own session. Dots in the name become underscores (`.tmux` → `_tmux`) |
+| `Ctrl-a r` | Pick an SSH host and log in. Each host gets its own session |
 
 In a picker: type to filter, `↑` `↓` (or `Ctrl-k` `Ctrl-j`) to move, `Enter` to pick, `Esc` to cancel. If the session `g` or `r` would open already exists, they switch to it instead.
 
@@ -152,46 +152,46 @@ In a picker: type to filter, `↑` `↓` (or `Ctrl-k` `Ctrl-j`) to move, `Enter`
 |---|---|
 | `Alt-j` `Alt-k` `Alt-l` `Alt-i` | Left, down, right, up. Also moves between Neovim splits, and works in copy mode |
 | `Ctrl-\` | Back to the pane you were just in |
-| `Ctrl-b` arrow | The pane in that direction |
-| `Ctrl-b o` | Next pane |
-| `Ctrl-b ;` | Last pane |
-| `Ctrl-b q` | Number every pane, then press a number to jump |
+| `Ctrl-a` arrow | The pane in that direction |
+| `Ctrl-a o` | Next pane |
+| `Ctrl-a ;` | Last pane |
+| `Ctrl-a q` | Number every pane, then press a number to jump |
 
 #### Panes
 
 | Keys | Does |
 |---|---|
-| `Ctrl-b \` | Split side by side, in this pane's folder |
-| `Ctrl-b -` | Split top and bottom, in this pane's folder |
-| `Ctrl-b Alt-j` / `k` / `l` / `i` | Resize by 5 cells left, down, right, up. Keep tapping `Alt-j/k/l/i` for half a second without the prefix |
-| `Ctrl-b z` | Zoom the pane to the full window and back |
-| `Ctrl-b x` | Close the pane (asks y/n) |
-| `Ctrl-b !` | Move the pane into its own window |
-| `Ctrl-b {` / `}` | Swap with the previous or next pane |
-| `Ctrl-b Space` | Cycle through layouts |
-| `Ctrl-b %` / `"` | The old split keys. They start in the session's folder |
+| `Ctrl-a \` | Split side by side, in this pane's folder |
+| `Ctrl-a -` | Split top and bottom, in this pane's folder |
+| `Ctrl-a Alt-j` / `k` / `l` / `i` | Resize by 5 cells left, down, right, up. Keep tapping `Alt-j/k/l/i` for half a second without the prefix |
+| `Ctrl-a z` | Zoom the pane to the full window and back |
+| `Ctrl-a x` | Close the pane (asks y/n) |
+| `Ctrl-a !` | Move the pane into its own window |
+| `Ctrl-a {` / `}` | Swap with the previous or next pane |
+| `Ctrl-a Space` | Cycle through layouts |
+| `Ctrl-a %` / `"` | The old split keys. They start in the session's folder |
 
 #### Windows
 
 | Keys | Does |
 |---|---|
-| `Ctrl-b c` | New window |
-| `Ctrl-b ,` | Rename it |
-| `Ctrl-b 1`–`9` | Jump to that window. Numbers start at 1 and close up when one closes |
-| `Ctrl-b n` / `p` | Next, previous |
-| `Ctrl-b Ctrl-n` / `Ctrl-p` | Same, without letting go of Ctrl |
-| `Ctrl-b l` or `b` | Last window |
-| `Ctrl-b w` | Tree of every session and window |
-| `Ctrl-b X` | Close the window (asks y/n). `Ctrl-b &` also works |
+| `Ctrl-a c` | New window |
+| `Ctrl-a ,` | Rename it |
+| `Ctrl-a 1`–`9` | Jump to that window. Numbers start at 1 and close up when one closes |
+| `Ctrl-a n` / `p` | Next, previous |
+| `Ctrl-a Ctrl-n` / `Ctrl-p` | Same, without letting go of Ctrl |
+| `Ctrl-a l` or `a` | Last window |
+| `Ctrl-a w` | Tree of every session and window |
+| `Ctrl-a X` | Close the window (asks y/n). `Ctrl-a &` also works |
 
 #### Sessions
 
 | Keys | Does |
 |---|---|
-| `Ctrl-b L` | Back to the last session |
-| `Ctrl-b d` | Detach. Everything keeps running; `tmux a` brings it back |
-| `Ctrl-b S` | Rename the session. `Ctrl-b $` also works |
-| `Ctrl-b (` / `)` | Previous, next session |
+| `Ctrl-a L` | Back to the last session |
+| `Ctrl-a d` | Detach. Everything keeps running; `tmux a` brings it back |
+| `Ctrl-a S` | Rename the session. `Ctrl-a $` also works |
+| `Ctrl-a (` / `)` | Previous, next session |
 | `Ctrl-d` (exit the shell) | Ending a session, like logging out of SSH, moves you to your last session instead of closing tmux |
 
 From the shell: `tmux a` to reattach, `tmux ls` to list sessions, `tmux new -s name` to start one, and `tmux kill-session -t name` to end one.
@@ -203,24 +203,24 @@ From the shell: `tmux a` to reattach, `tmux ls` to list sessions, `tmux new -s n
 | Mouse wheel | Scroll back through output |
 | Drag | Select and copy. Double-click copies a word, triple-click a line |
 | `Shift` + drag | The terminal's own selection, bypassing tmux |
-| `Ctrl-b v` or `[` | Copy mode. `Ctrl-b PgUp` enters it a page up |
+| `Ctrl-a v` or `[` | Copy mode. `Ctrl-a PgUp` enters it a page up |
 | `v` then `y` | In copy mode: start a selection, then copy it |
 | `/` `?` `n` `N` | In copy mode: search down, search up, next, previous |
 | `q` | Leave copy mode |
-| `Ctrl-b ]` | Paste |
+| `Ctrl-a ]` | Paste |
 
 #### Config and plugins
 
 | Keys | Does |
 |---|---|
-| `Ctrl-b R` | Reload `~/.tmux.conf` |
-| `Ctrl-b I` | Install plugins listed in the config |
-| `Ctrl-b U` | Update plugins |
-| `Ctrl-b Alt-u` | Remove plugins no longer listed |
-| `Ctrl-b ?` | List every binding |
-| `Ctrl-b :` | tmux command prompt |
-| `Ctrl-b Ctrl-b` | Send a real `Ctrl-b` to the program in the pane |
-| `Ctrl-b Ctrl-l` | Send `Ctrl-l`. Plain `Ctrl-l` clears the screen too |
+| `Ctrl-a R` | Reload `~/.tmux.conf` |
+| `Ctrl-a I` | Install plugins listed in the config |
+| `Ctrl-a U` | Update plugins |
+| `Ctrl-a Alt-u` | Remove plugins no longer listed |
+| `Ctrl-a ?` | List every binding |
+| `Ctrl-a :` | tmux command prompt |
+| `Ctrl-a Ctrl-a` | Send a real `Ctrl-a` to the program in the pane: start of line in bash, increment a number in Neovim |
+| `Ctrl-a Ctrl-l` | Send `Ctrl-l`. Plain `Ctrl-l` clears the screen too |
 
 ### Neovim
 
@@ -289,3 +289,4 @@ The leader key is `Space`. `Space ch` opens NvChad's cheatsheet with every key.
   - NvChad pulls the `main` branch of nvim-treesitter. That branch officially targets the newest Neovim release, and to build parsers it needs gcc and the [tree-sitter CLI](https://github.com/tree-sitter/tree-sitter/releases) 0.26.1 or newer.
   - Distro packages can be older (Ubuntu 26.04 has 0.25.9). If yours is, use the release binary.
 - **tmux takes `Alt-j/k/l/i` from every program.** bash's `Alt-l` (lowercase a word) never arrives.
+- **`Ctrl-a` is the tmux prefix, so programs need it twice.** In bash, `Ctrl-a Ctrl-a` jumps to the start of the line (`Home` works too). In Neovim, `Ctrl-a Ctrl-a` increments the number under the cursor.
