@@ -1,0 +1,10 @@
+# Folders for the Ctrl-b f and Ctrl-b g pickers, one per line.
+#   ~/dev/repos/*   a line ending in /* adds every folder inside it (hidden ones skipped)
+#   ~/.tmux         any other line adds just that folder
+# ~ means your home folder. Blank lines and lines starting with # are ignored.
+# Missing folders are skipped. Changes apply the next time you open a picker.
+
+~
+~/dev
+~/dev/repos/*
+~/.tmux
