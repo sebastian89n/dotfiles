@@ -13,18 +13,16 @@ My tmux and Neovim setup:
 | `.tmux/` | `~/.tmux/` | Picker scripts and the folder list. TPM installs plugins into `.tmux/plugins/`, which git ignores |
 | `nvim/` | `~/.config/nvim/` | NvChad starter config plus vim-tmux-navigator |
 
-Scripts in `.tmux/` that keys use:
+Scripts in `.tmux/`:
 
 | Script | Key | Does |
 |---|---|---|
 | `folder_cd.sh` | `Ctrl-a f` | Folder picker: `cd` into the folder in the current pane |
 | `es.sh` | `Ctrl-a g` | Same folder list: opens the folder as its own session |
-| `ts.sh` | `Ctrl-a s` | Session picker |
 | `newfile.sh` | `Ctrl-a r` | SSH host picker: one session per host |
+| `ts.sh` | `Ctrl-a s` | Session picker |
 | `list_folders.sh` | — | Reads `folders` for `f` and `g` |
 | `folders` | — | Your folder list (see [Customize](#customize)) |
-
-These came with the original setup and no key uses them: `directory_browser.sh`, `foc.sh`, `remote_browser.sh`, `session_browser.sh`, `sh.sh`, `split.sh`.
 
 ## Install
 
@@ -139,10 +137,10 @@ The prefix is `Ctrl-a` (tmux's default is `Ctrl-b`). `Ctrl-a f` means: press `Ct
 
 | Keys | Does |
 |---|---|
-| `Ctrl-a s` | Switch to an open session |
 | `Ctrl-a f` | Pick a folder from `.tmux/folders` and `cd` into it in the current pane. No new window or session. Only works when the pane is at a shell prompt, so it never types into nvim or ssh |
 | `Ctrl-a g` | Same list, but open the folder as its own session. Dots in the name become underscores (`.tmux` → `_tmux`) |
 | `Ctrl-a r` | Pick an SSH host and log in. Each host gets its own session |
+| `Ctrl-a s` | Switch to an open session |
 
 In a picker: type to filter, `↑` `↓` (or `Ctrl-k` `Ctrl-j`) to move, `Enter` to pick, `Esc` to cancel. If the session `g` or `r` would open already exists, they switch to it instead.
 
