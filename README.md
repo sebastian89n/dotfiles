@@ -19,9 +19,9 @@ Scripts in `.tmux/`:
 | Script | Key | Does |
 |---|---|---|
 | `folder_cd.sh` | `Ctrl-a f` | Folder picker: `cd` into the folder in the current pane |
-| `es.sh` | `Ctrl-a g` | Same folder list: opens the folder as its own session |
-| `newfile.sh` | `Ctrl-a r` | SSH host picker: one session per host |
-| `ts.sh` | `Ctrl-a s` | Session picker |
+| `folders_session.sh` | `Ctrl-a g` | Same folder list: opens the folder as its own session |
+| `ssh.sh` | `Ctrl-a r` | SSH host picker: one session per host |
+| `session_picker.sh` | `Ctrl-a s` | Session picker |
 | `list_folders.sh` | — | Reads `folders` for `f` and `g` |
 | `folders` | — | Your folder list (see [Customize](#customize)) |
 
@@ -43,15 +43,6 @@ You need:
 ```bash
 sudo apt update
 sudo apt install git curl unzip tar tmux fzf ripgrep gcc make xclip neovim
-```
-
-Ubuntu 26.04's `neovim` is 0.11. Older releases ship an older one (24.04 has 0.9), so on those skip `neovim` above and install the official build:
-
-```bash
-curl -LO https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz
-sudo rm -rf /opt/nvim-linux-x86_64
-sudo tar -C /opt -xzf nvim-linux-x86_64.tar.gz
-echo 'export PATH="$PATH:/opt/nvim-linux-x86_64/bin"' >> ~/.bashrc
 ```
 
 Ubuntu's own `neovim` package also needs a one-line fix in the Neovim config. [Step 5](#5-neovim-nvchad) includes it.
@@ -76,12 +67,6 @@ command -v fzf-tmux     # must print a path
 
 If `fzf-tmux` is missing, install fzf from its repo, which includes it: `git clone --depth 1 https://github.com/junegunn/fzf ~/.fzf && ~/.fzf/install`.
 
-**Font:** the terminal needs a [Nerd Font](https://www.nerdfonts.com/font-downloads), for example JetBrainsMono Nerd Font. Without one, NvChad's icons and the status bar's arrows show as boxes. On WSL, install the font in Windows, then pick it in Windows Terminal under Settings → your profile → Appearance → Font face.
-
-**Optional:**
-- `nodejs` and `npm` (same names on Ubuntu and Fedora). `:MasonInstallAll` needs them for the HTML and CSS language servers.
-- The tree-sitter CLI, only if you want to add parsers with `:TSInstall` (see [Known issues](#known-issues)).
-
 ### 2. Link the tmux config
 
 Clone the repo and make the scripts executable:
@@ -92,14 +77,8 @@ cd ~/dotfiles
 chmod +x .tmux/*.sh
 ```
 
-On WSL, clone inside Linux (`~/dotfiles`), not under `/mnt/c`. Windows folders are slow from Linux and don't keep the executable bit.
-
-Move any existing tmux config out of the way, then link this repo in its place:
-
 ```bash
-for f in ~/.tmux.conf ~/.tmux; do [ -e "$f" ] && mv "$f" "$f.bak"; done
-ln -s ~/dotfiles/.tmux.conf ~/.tmux.conf
-ln -s ~/dotfiles/.tmux ~/.tmux
+cp -r .tmux* ~/
 ```
 
 ### 3. tmux plugins
@@ -155,47 +134,13 @@ Move any existing Neovim config out of the way, then install the NvChad starter.
 git clone https://github.com/NvChad/starter ~/.config/nvim && nvim
 ```
 
-When the installs finish, quit Neovim and make three edits. The first two let `Alt-j/k/l/i` move from Neovim into tmux panes; without them those keys stop working once you're inside Neovim. The third fixes an error with Ubuntu's `neovim` package.
-
-1. **vim-tmux-navigator.** In `~/.config/nvim/lua/plugins/init.lua`, add this as the first entry inside `return {`:
-
-   ```lua
-   -- tmux-aware split navigation; the Alt + i/j/k/l keys live in lua/mappings.lua
-   {
-     "christoomey/vim-tmux-navigator",
-     lazy = false,
-     init = function()
-       vim.g.tmux_navigator_no_mappings = 1
-     end,
-   },
-   ```
-
-2. **Alt keys.** Add this to the end of `~/.config/nvim/lua/mappings.lua`:
-
-   ```lua
-   -- Move between nvim splits and tmux panes with Alt + i/j/k/l (i up, j left, k down, l right),
-   -- matching ~/.tmux.conf. Replaces NvChad's normal-mode Alt+i floating-terminal toggle.
-   map("n", "<M-j>", "<cmd>TmuxNavigateLeft<cr>", { desc = "navigate left (split or tmux pane)" })
-   map("n", "<M-k>", "<cmd>TmuxNavigateDown<cr>", { desc = "navigate down (split or tmux pane)" })
-   map("n", "<M-i>", "<cmd>TmuxNavigateUp<cr>", { desc = "navigate up (split or tmux pane)" })
-   map("n", "<M-l>", "<cmd>TmuxNavigateRight<cr>", { desc = "navigate right (split or tmux pane)" })
-   ```
-
-3. **Ubuntu parser fix.** In `~/.config/nvim/lua/configs/lazy.lua`, inside `performance = { rtp = {`, add this line above `disabled_plugins`. It's harmless on Fedora. See [Known issues](#known-issues) for why it's needed.
-
-   ```lua
-   paths = { "/usr/lib/nvim" },
-   ```
-
-Then start `nvim` again, which installs vim-tmux-navigator, and run `:MasonInstallAll` to install the stylua formatter and the HTML and CSS language servers.
-
 ## Customize
 
 - **Folders for `Ctrl-a f` and `g`:** edit `.tmux/folders`, one folder per line.
   - A line ending in `/*` (like `~/dev/repos/*`) adds every folder inside it.
   - Any other line adds just that folder.
   - Changes apply the next time you open a picker.
-- **SSH user and hosts:** `newfile.sh` logs in as `sebastian@<host>`. Its host list: bld, prd and dev 1–99, serwer and archus.
+- **SSH user and hosts:** `ssh.sh` logs in as `sebastian@<host>`. Its host list: bld, prd and dev 1–99, serwer and archus.
 - **Status bar:** the `@dracula-*` lines in `.tmux.conf`.
 - **Neovim theme:** `~/.config/nvim/lua/chadrc.lua`, or `Space t h` to browse themes.
 
@@ -347,16 +292,3 @@ The leader key is `Space`. `Space ch` opens NvChad's cheatsheet with every key.
 | `Space D` | Go to type definition |
 | `Space ra` | Rename the symbol |
 | `Space ds` | List diagnostics |
-
-## Known issues
-
-- **Ubuntu's `neovim` package and `Parser could not be created ... language "lua"` (fixed by edit 3 in [step 5](#5-neovim-nvchad)).**
-  - Ubuntu keeps Neovim's built-in parsers in `/usr/lib/nvim`. Because `/usr/lib64` also exists, lazy.nvim looks in `/usr/lib64/nvim` instead and drops the real folder from the runtime path.
-  - Without a fix, opening a Lua file or `:help` fails with that error.
-  - Edit 3 adds the folder back in `~/.config/nvim/lua/configs/lazy.lua` with `performance.rtp.paths = { "/usr/lib/nvim" }`, which is harmless on systems without it.
-  - If another distro shows the same error, run `ls -d /usr/lib*/nvim` and add the folder it prints to that list.
-- **Adding treesitter parsers (`:TSInstall java`).**
-  - NvChad pulls the `main` branch of nvim-treesitter. That branch officially targets the newest Neovim release, and to build parsers it needs gcc and the [tree-sitter CLI](https://github.com/tree-sitter/tree-sitter/releases) 0.26.1 or newer.
-  - Distro packages can be older (Ubuntu 26.04 has 0.25.9). If yours is, use the release binary.
-- **tmux takes `Alt-j/k/l/i` from every program.** bash's `Alt-l` (lowercase a word) never arrives.
-- **`Ctrl-a` is the tmux prefix, so programs need it twice.** In bash, `Ctrl-a Ctrl-a` jumps to the start of the line (`Home` works too). In Neovim, `Ctrl-a Ctrl-a` increments the number under the cursor.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prints the folders the Ctrl-a f (folder_cd.sh) and Ctrl-a g (es.sh) pickers offer,
+# Prints the folders the Ctrl-a f (folder_cd.sh) and Ctrl-a g (folders_session.sh) pickers offer,
 # one full path per line, in the order of ~/.tmux/folders, without duplicates.
 # Without that file it falls back to the folders inside ~ and ~/git.
 
